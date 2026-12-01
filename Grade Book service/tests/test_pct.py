@@ -13,13 +13,38 @@ import gradebook
         pytest.param({"A1": 15, "A2": 40}, "31.5", id="two-assessments"),
     ],
 )
-def test_percentage_for_scores(loaded, scores, expected):
+def test_percentage_for_scores(state, scores, expected):
     for assessment, score in scores.items():
-        loaded["marks"].append({"student": "2430-0129", "assessment": assessment, "score": score})
-    result = gradebook.pct("2430-0129")
+        state["marks"].append({
+            "student": "2430-0129",
+            "assessment": assessment,
+            "score": score,
+        })
+
+    result = gradebook.pct(state, "2430-0129")
+
     assert result == expected
 
-def test_mark_for_unknown_assessment_is_ignored(loaded):
-    loaded["marks"].append({"student": "2430-0129", "assessment": "GHOST", "score": 15})
-    result = gradebook.pct("2430-0129")
+
+def test_mark_for_unknown_assessment_is_ignored(state):
+    state["marks"].append({
+        "student": "2430-0129",
+        "assessment": "GHOST",
+        "score": 15,
+    })
+
+    result = gradebook.pct(state, "2430-0129")
+
     assert result == "0"
+
+
+def test_percentage_uses_supplied_state(state):
+    state["marks"].append({
+        "student": "2430-0129",
+        "assessment": "A1",
+        "score": 15,
+    })
+
+    result = gradebook.pct(state, "2430-0129")
+
+    assert result == "7.5"

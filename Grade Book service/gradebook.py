@@ -49,19 +49,25 @@ def add_assessment(state, assessment, save):
         del state["assessments"][assessment["id"]]
         logger.warning("Failed to save assessment %s", assessment["id"])
         raise
-
-def pct(sid: str) -> str:
+def pct(state: dict[str, Any], sid: str) -> str:
     """Calculate the percentage of a student."""
     total = 0.0
     got = 0.0
-    for m in STATE["marks"]:
+
+    for m in state["marks"]:
         if m["student"] == sid:
-            assessment = STATE["assessments"].get(m["assessment"])
+            assessment = state["assessments"].get(m["assessment"])
             if assessment:
-                got = got + float(m["score"]) * float(assessment["weight"]) / float(assessment["total"])
-                total = total + float(assessment["weight"])
+                got += (
+                    float(m["score"])
+                    * float(assessment["weight"])
+                    / float(assessment["total"])
+                )
+                total += float(assessment["weight"])
+
     if total == 0:
         return "0"
+
     return str(round(got, 2))
 
 
@@ -140,7 +146,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 raise NotFoundError("student not found")
 
             student = dict(STATE["students"][sid])
-            student["percentage"] = pct(sid)
+            student["percentage"] = pct(STATE, sid)
             return 200, student
 
         if self.path == "/assessments":
@@ -154,7 +160,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     {
                         "id": sid,
                         "name": STATE["students"][sid]["name"],
-                        "pct": pct(sid),
+                        "pct": pct(STATE, sid),
                     }
                 )
 
