@@ -1,6 +1,5 @@
 from typing import Any
 
-
 GRADE_A = 85
 GRADE_B = 70
 GRADE_C = 50
