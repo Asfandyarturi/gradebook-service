@@ -1,6 +1,6 @@
-import json
 import http.client
 import http.server
+import json
 import threading
 from collections.abc import Iterator
 from typing import Any
