@@ -48,3 +48,39 @@ def test_percentage_uses_supplied_state(state):
     result = gradebook.pct(state, "2430-0129")
 
     assert result == "7.5"
+def test_percentage_uses_independent_states(state):
+    first_state = state
+
+    second_state = {
+        "students": {
+            "2430-0129": {
+                "id": "2430-0129",
+                "name": "Asfandyar Ali Turi",
+            }
+        },
+        "assessments": {
+            "A1": {
+                "id": "A1",
+                "title": "Quiz 1",
+                "weight": 10,
+                "total": 20,
+            }
+        },
+        "marks": [],
+    }
+
+    first_state["marks"].append({
+        "student": "2430-0129",
+        "assessment": "A1",
+        "score": 15,
+    })
+
+    second_state["marks"].append({
+        "student": "2430-0129",
+        "assessment": "A1",
+        "score": 20,
+    })
+
+    assert gradebook.pct(first_state, "2430-0129") == "7.5"
+    assert gradebook.pct(second_state, "2430-0129") == "10.0"
+    assert gradebook.pct(first_state, "2430-0129") == "7.5"

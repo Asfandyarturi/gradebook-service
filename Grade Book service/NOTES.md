@@ -24,3 +24,20 @@
 - Percentage tests use the loaded fixture, which patches gradebook.STATE.
 - Property tests currently test ensure_weight_fits(), not pct().
 - report.py is outside the scope of Lab 08.
+# Task 5: Independent State Testing
+
+## Test Added
+
+Added test_percentage_uses_independent_states() in tests/test_pct.py.
+
+## Verification
+
+- Created two independent state dictionaries.
+- Used the same student ID in both states.
+- Added different marks to each state.
+- Verified that each state produces its own percentage.
+- Verified that calculating one percentage does not affect the other state.
+
+## Result
+
+The pct() function works independently with supplied state dictionaries and does not depend on global STATE.
