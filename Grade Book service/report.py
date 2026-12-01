@@ -34,14 +34,14 @@ def build_report(rows: list[dict[str, Any]]) -> str:
         score = weighted_score(student["marks"])
         grade = letter_grade(score)
 
-        report = report + student["id"] + " " + student["name"] + " " + str(round(score, 1)) + " " + grade + "\n"
+        report += f"{student['id']} {student['name']} {round(score, 1)} {grade}\n"
 
-        total_score = total_score + score
+        total_score += score
 
     if len(rows) > 0:
         average = total_score / len(rows)
         average_grade = letter_grade(average)
 
-        report = report + "Class average " + str(round(average, 1)) + " " + average_grade + "\n"
+        report += f"Class average {round(average, 1)} {average_grade}\n"
 
     return report
