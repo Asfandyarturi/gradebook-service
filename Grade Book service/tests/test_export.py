@@ -1,6 +1,8 @@
 from pathlib import Path
 from typing import Any
+
 import pytest
+
 from export import export_report
 
 ROWS: list[dict[str, Any]] = [
