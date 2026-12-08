@@ -41,3 +41,25 @@ Added test_percentage_uses_independent_states() in tests/test_pct.py.
 ## Result
 
 The pct() function works independently with supplied state dictionaries and does not depend on global STATE.
+# Lab 08: Observed HTTP Response
+
+## GET /report Characterisation Test
+
+The GET /report endpoint returned HTTP status 200.
+
+The response contained students in insertion order:
+
+1. S2 — Bilal — percentage "7.5"
+2. S1 — Ayesha — percentage "0"
+
+The response remained unchanged after passing state explicitly to pct().
+
+## Behaviour to Address Separately
+
+Students without marks currently receive the percentage string "0". In a future improvement, percentage formatting could be standardized to "0.0". This behaviour was intentionally left unchanged in Lab 08.
+
+## GitHub Repository
+
+https://github.com/Asfandyarturi/gradebook-service
+
+All five tasks were committed and pushed to the main and legacy-seams branches.
